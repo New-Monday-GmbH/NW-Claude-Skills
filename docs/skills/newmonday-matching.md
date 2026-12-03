@@ -26,7 +26,12 @@ Der Skill schreibt nichts ins CRM und nichts nach JOIN und schickt keine Mail.
 ## So startest du ihn
 
 In Claude Code die Ausschreibung einfügen und etwa „Matching für diese Anfrage“
-schreiben. Für den Pool-Abgleich braucht das Skript einmalig
+schreiben. Das CRM liest der Skill über deine angemeldete Sitzung in Google
+Chrome (Claude in Chrome) – einmal im CRM angemeldet sein reicht, ein
+API-Schlüssel ist nicht nötig. Ausschreibung und Auswertung landen als
+`ausschreibung.md` und `matching.md` im Anfrage-Ordner unter
+`~/Desktop/Bewerberunterlagen/Ausschreibungen/`; dort holt
+[newmonday-anfrage](newmonday-anfrage.md) sie ab. Alternativ ohne Chrome:
 `scripts/matching.config.json` mit CRM-Adresse und Schlüssel (Vorlage liegt
 daneben, die Datei selbst wird nie committet).
 

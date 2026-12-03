@@ -15,6 +15,9 @@ Aufruf
     python3 matching.py --anfrage <ID>       # eine bestimmte Anfrage abgleichen
     python3 matching.py --anfrage <ID> --alle    # auch nicht verfügbare Kandidaten zeigen
     python3 matching.py --anfrage <ID> --csv     # Ergebnis als CSV daneben ablegen
+    python3 matching.py --daten <ordner>     # ohne API-Schlüssel: anfrage.json und
+                                             # kandidaten.json aus dem Ordner (im Chrome
+                                             # aus dem CRM gelesen, siehe SKILL.md)
 
 Konfiguration
 -------------
@@ -353,7 +356,19 @@ def main():
     p.add_argument("--alle", action="store_true",
                    help="auch ausgeschlossene Kandidaten anzeigen")
     p.add_argument("--csv", action="store_true", help="Ergebnis als CSV ablegen")
+    p.add_argument("--daten", help="Ordner mit anfrage.json und kandidaten.json "
+                   "(statt CRM-Abruf per Schlüssel)")
     args = p.parse_args()
+
+    if args.daten:
+        with open(os.path.join(args.daten, "anfrage.json"), encoding="utf-8") as f:
+            anfrage = json.load(f)
+        with open(os.path.join(args.daten, "kandidaten.json"), encoding="utf-8") as f:
+            kandidaten = json.load(f)
+        if isinstance(kandidaten, dict):  # rohe API-Antwort {"total":…, "list":[…]}
+            kandidaten = kandidaten.get("list", [])
+        abgleichen(anfrage, kandidaten, args, args.daten)
+        return
 
     if not os.path.exists(CONFIG):
         print("Es fehlt matching.config.json.")
@@ -370,7 +385,10 @@ def main():
 
     anfrage = espo.holen(f"Opportunity/{args.anfrage}")
     kandidaten = espo.liste("CKandidat", maxSize=200, orderBy="name").get("list", [])
+    abgleichen(anfrage, kandidaten, args, HIER)
 
+
+def abgleichen(anfrage, kandidaten, args, csv_ordner):
     ergebnisse = []
     for k in kandidaten:
         prozent, treffer, luecken, ausschluss = bewerten(anfrage, k)
@@ -384,7 +402,7 @@ def main():
         sicher = "".join(c if c.isalnum() or c in " -_" else "_"
                          for c in (anfrage.get("name") or "Anfrage"))[:60].strip()
         csv_schreiben(anfrage, ergebnisse,
-                      os.path.join(HIER, f"Matching {sicher}.csv"))
+                      os.path.join(csv_ordner, f"Matching {sicher}.csv"))
 
 
 if __name__ == "__main__":
