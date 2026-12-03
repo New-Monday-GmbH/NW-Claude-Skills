@@ -273,6 +273,8 @@ Design Systems, in `tokens.json` unter `textstile`:
 | `subheadline-2-regular` | Text/Subheadline 2 - Regular | Inter Regular | 24 / 125 % |
 | `subheadline-2-bold` | Text/Subheadline 2 - Bold | Inter Semi Bold | 24 / 125 % |
 | `body-1-regular` | Text/Body 1 - Regular | Inter Regular | 20 / 150 % |
+
+**Fließtext steht überall in Body 1 (20 pt)** – Summary, Prozess-, KI- und Schwerpunkt-Texte, Subline, Kontakt-Aufruf und Adresse (Nutzerentscheidung 03.12.2026). Subheadline 2 (24 pt) nur noch fett für Einleitungszeilen, Rollen und Kennzahl-Titel.
 | `body-1-bold` | Text/Body 1 - Bold | Inter Semi Bold | 20 / 150 % |
 | `eyebrow` | H3 (Stil der Datei) | Inter Semi Bold, Versalien | 20 / 130 % |
 
@@ -363,7 +365,7 @@ ist kein Schritt nach der Umsetzung.
 
 **Arbeitsweise** (Folien 7–9). Eyebrow „Arbeitsweise" (`h6-regular`,
 `brand/primary-100`, in normaler Schreibung) x 193 / y 120. Überschrift (`h1`)
-x 193 / y 181, 807 pt breit. Der Text (`subheadline-2-regular`, 626 pt breit)
+x 193 / y 181, 807 pt breit. Der Text (`body-1-regular`, 626 pt breit)
 beginnt 80 pt unter der letzten Zeile der Überschrift – bei einer Zeile ab
 y 365, bei zweien ab y 469. Die Zeilenzahl rechnet `kopfzeilen()` aus der
 Schriftdatei des Stils `h1`; geschätzt wäre sie irgendwann um eine Zeile
@@ -401,7 +403,7 @@ sagt, welche es weggelassen hat. Der Fließtext steht durchgehend mager:
 vor der Agenturseite). Streifen `neutral/15`, Petrol-Panel x 1393, 527 breit,
 wie auf der Profilseite. Links wie die Arbeitsweise: Eyebrow „Arbeitsweise“
 (`h6-regular`, `brand/primary-100`) x 193 / y 120, Titel (`h1`) x 193 / y 181,
-807 pt breit, höchstens zwei Zeilen; der Text (`subheadline-2-regular`,
+807 pt breit, höchstens zwei Zeilen; der Text (`body-1-regular`,
 `neutral/80`) **640 pt** breit, 80 pt unter der letzten Titelzeile (y 365 bzw.
 469), zwischen den Absätzen **36 pt** – in Figma zwei Textknoten mit 36 pt
 Luft (Folien 12 und 13; Folie 11 hat 53 pt und einen Knoten mit zwei
@@ -417,7 +419,7 @@ die volle Höhe mit `align-items: center` – das rechnet WeasyPrint richtig, un
 `figma_plan.py` liest die Lage daraus wie jede andere.
 
 **Agenturseite** (Folie 15). Überschrift (`h1`) x 193 / y 120, 1015 pt breit,
-zweizeilig. Subline (`subheadline-2-regular`) 40 pt darunter auf y 368.
+zweizeilig. Subline (`body-1-regular`) 40 pt darunter auf y 368.
 Kundenwand-Bild x 193 / y 497, 700 pt breit. Badge x 1120 / y 707 (110 pt),
 Badge-Text (`badge-text`, Petrol) y 891. Statuskarten im Panel ab y 278,
 407 × 206 pt, 32 pt Abstand: Titel `subheadline-2-bold`, Zahl `h1` in Petrol.
@@ -463,7 +465,7 @@ Kundenspalte ~130. Der Überlauf läuft über die normale Zonenprüfung
 
 **Summary** (Folien 11_2 ff.). Rechts ab 932 pt über die volle Höhe das Foto
 der Firmenzentrale, `cover`. Links Kundenlogo im 80-pt-Feld ab y 120,
-Überschrift „Summary" (`h1`) auf y 232, Text (`subheadline-2-regular`) ab
+Überschrift „Summary" (`h1`) auf y 232, Text (`body-1-regular`) ab
 y 384, 565 pt breit.
 
 **Lösungsseite** (Folien 11_3 ff.). Rechts ab 932 pt die Screenfläche. Links Kundenlogo, dann ab y 240 (40 pt unter dem Logofeld) `titel` als
@@ -481,9 +483,9 @@ Streifen, kein Text. Es bleiben Wortmarke, Seitenzahl und der NDA-Hinweis
 (gemessen y 1016–1034).
 
 **Kontaktseite** (Folie 17). Nebelblaues Band ab y 413. Adresse
-(`subheadline-2-regular`) x 240 / y 98, Mail und Web in Petrol, nicht
+(`body-1-regular`) x 240 / y 98, Mail und Web in Petrol, nicht
 unterstrichen. Aufruf x 752 / y 98, 800 pt breit: Überschrift `h5`, 24 pt
-darunter der Text (`subheadline-2-regular`). Weiße Box x 240 / y 653, 657 pt
+darunter der Text (`body-1-regular`). Weiße Box x 240 / y 653, 657 pt
 breit, Radius 16, Innenabstand 24: Frage (`subheadline-1-bold`), darunter
 E-Mail und Telefon mit 38 pt Spaltenabstand (Label `body-1-bold`, Wert
 `body-1-regular` in Petrol) – der frühere Satz zum Ansprechpartner steht dort
