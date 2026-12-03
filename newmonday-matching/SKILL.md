@@ -73,6 +73,36 @@ jede dort benannte Lücke wird zum harten Ausschlusskriterium des nächsten Lauf
 
 ### Schritt 2 · Pool abgleichen (EspoCRM)
 
+**In Claude Code (Standard): über Google Chrome.** Der CRM-Zugang läuft über
+die angemeldete Sitzung im Chrome des Nutzers (Claude in Chrome,
+`mcp__claude-in-chrome__*`; vorher `anthropic-skills:chrome-browser` lesen),
+nicht über einen API-Schlüssel und nicht über den App-Browser.
+
+1. In Chrome einen neuen Tab mit dem EspoCRM öffnen (Adresse steht nicht im
+   Repo – kennt Claude sie nicht, den Nutzer fragen). Ist der Nutzer nicht
+   angemeldet, ihn bitten, sich dort anzumelden – nie selbst ein Passwort
+   eingeben.
+2. Im CRM-Tab per JavaScript lesen, mit der Sitzung der Seite –
+   `await Espo.Ajax.getRequest('<pfad>')` (am 03.12.2026 geprüft; `fetch('api/v1/<pfad>')`
+   geht ebenso). Währungsfelder kommen dabei nur als `…Converted`
+   (`cSatzKundeConverted`, `mindestsatzConverted`); `matching.py` liest beide.
+   - ohne bekannte ID die offenen Anfragen:
+     `Opportunity?maxSize=200&orderBy=createdAt&order=desc` – Name, ID, Stage
+     zeigen und die passende per Klickbox bestätigen lassen
+   - die Anfrage: `Opportunity/<ID>`
+   - den Pool: `CKandidat?maxSize=200&orderBy=name`
+3. Die beiden Antworten unverändert als `anfrage.json` und `kandidaten.json`
+   in einen Ordner unter `_arbeit/crm/` im Anfrage-Ordner (Schritt 7)
+   schreiben und rechnen:
+
+```bash
+python3 scripts/matching.py --daten "<ablage>/<Job ID> <Stelle>/_arbeit/crm" --alle --csv
+```
+
+Nur gelesen – im Chrome nichts klicken, was im CRM etwas ändert.
+
+**Alternativ per API-Schlüssel** (ohne Chrome, z. B. auf einem Server):
+
 ```bash
 python3 scripts/matching.py                      # offene Anfragen mit ID
 python3 scripts/matching.py --anfrage <ID>       # Abgleich
@@ -184,19 +214,34 @@ mit Modellnamen und Einsatzzweck, nicht als Schlagwort.
 gelegen – Profil, Satz oder Timing?“ Die Antwort geht als K.o.-Kriterium in den
 nächsten Lauf.
 
-### Schritt 7 · Übergabe an die Unterlagen (Artifact)
+### Schritt 7 · Übergabe an die Unterlagen
 
-Sollen danach Unterlagen entstehen, holt sie `newmonday-anfrage` in Claude Code
-ab – über ein Artifact, denn die Unterhaltung hier kann Claude Code nicht
-lesen. Am Ende jedes Matchings, das Kandidaten nennt, deshalb **ein Artifact
+Sollen danach Unterlagen entstehen, macht sie `newmonday-anfrage` in Claude
+Code. Am Ende jedes Matchings, das Kandidaten nennt, deshalb die Übergabe
+ablegen – **Inhalt** in beiden Fällen: die vollständige Auswertung nach
+`references/auswertung-vorlage.md`, davor die **Ausschreibung im Wortlaut**,
+dahinter eine Tabelle der Kandidaten nach Score absteigend: Name · Score bzw.
+„x von n Muss“ · Muss-Lücken · Empfehlung.
+
+**In Claude Code (Standard)** – als Dateien im Anfrage-Ordner, dort sucht
+newmonday-anfrage zuerst:
+
+- Ordner `<ablage>/<Job ID> <Stelle>/` anlegen bzw. den vorhandenen nehmen.
+  `<ablage>` aus `~/.newmonday/anfrage.json`, sonst
+  `~/Desktop/Bewerberunterlagen/Ausschreibungen`. Ohne Job ID Rolle und
+  Ansprechpartner als Ordnername.
+- `ausschreibung.md` – die Ausschreibung im Wortlaut.
+- `matching.md` – der Inhalt oben, erste Zeile
+  `# Matching – <Job ID oder Rolle> – <TT.MM.JJJJ>`. Ein älteres
+  `matching.md` nicht überschreiben, sondern zu
+  `matching-<JJJJ-MM-TT>.md` (sein Datum) umbenennen.
+- Der Ordner liegt außerhalb dieses Repos – Regel 6 gilt weiter.
+
+**In Claude Chat** – dort gibt es keine Dateien, also **ein Artifact
 anlegen**:
 
 - **Titel:** `Matching – <Job ID oder Rolle> – <TT.MM.JJJJ>` (genau so, mit
   Halbgeviertstrichen – danach sucht newmonday-anfrage).
-- **Inhalt:** die vollständige Auswertung nach `references/auswertung-vorlage.md`,
-  davor die **Ausschreibung im Wortlaut**, dahinter eine Tabelle der Kandidaten
-  nach Score absteigend: Name · Score bzw. „x von n Muss“ · Muss-Lücken ·
-  Empfehlung.
 - **Privat lassen.** Nicht teilen, nicht öffentlich machen – Regel 6 gilt
   weiter, das Artifact ist nur die Übergabe an Claude Code im selben Account.
   Findet newmonday-anfrage es nicht in der Artifact-Liste, das Artifact in

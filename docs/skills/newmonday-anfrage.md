@@ -8,8 +8,8 @@ Zurück zu [Start](../Start.md).
 
 ## Wofür
 
-Für den Schritt nach dem Matching: Die Ausschreibung ist da, das Matching in
-Claude Chat hat die Kandidaten gefunden, jetzt sollen deren Unterlagen auf die
+Für den Schritt nach dem Matching: Die Ausschreibung ist da, das Matching hat
+die Kandidaten gefunden, jetzt sollen deren Unterlagen auf die
 Stelle zeigen. Gebaut wird wie in [newmonday-bewerbermappe](newmonday-bewerbermappe.md)
 von den drei Dokument-Skills; neu ist, woher der Bestand kommt und wohin das
 Ergebnis geht.
@@ -17,8 +17,9 @@ Ergebnis geht.
 ## Eingang
 
 - die Ausschreibung, eingefügt in den Chat
-- das Matching-Artifact aus Claude Chat ([newmonday-matching](newmonday-matching.md),
-  Schritt 7) – der Skill findet das neueste selbst
+- das Matching ([newmonday-matching](newmonday-matching.md), Schritt 7):
+  `matching.md` im Anfrage-Ordner, wenn es in Claude Code lief, sonst das
+  neueste Matching-Artifact aus Claude Chat – der Skill findet es selbst
 - je Kandidat sein Original-Figma-File – der Skill sucht es im Figma-Ordner der
   Original-Files per Namen
 
@@ -62,5 +63,5 @@ Abhaken und fragt die Sprache.
   App-Browser. Dort muss man einmal bei Figma angemeldet sein.
 - Handpflege in Figma (getauschte Bilder, Collagen, Farben) wird mitgelesen und
   übernommen – Sonderfälle stehen danach in `_arbeit/eingang/bestand/bestand.md`.
-- Findet der Skill das Matching-Artifact nicht, es in Claude Chat einmal
+- Findet der Skill ein Matching aus Claude Chat nicht, es in Claude Chat einmal
   veröffentlichen (bleibt privat).
