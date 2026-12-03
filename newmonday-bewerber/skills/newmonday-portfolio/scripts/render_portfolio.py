@@ -262,7 +262,7 @@ def _paar_binden(zeile):
 
 
 def absaetze(text: str, klasse: str = "fliess", stil: str = "",
-             ts: str = "subheadline-2-regular") -> str:
+             ts: str = "body-1-regular") -> str:
     """Leerzeilen im Quelltext werden zu Absaetzen, **fett** zu <b>, je Absatz
     ohne Einzelwort am Ende (kein_einzelwort). `ts` ist der Textstil aus
     tokens.json - ohne ihn stuende der Text in keiner Schrift des Design Systems."""
@@ -630,7 +630,7 @@ def bildflaeche(bild, klasse: str, basis: Path, t: dict,
     schicht = ('<div class="bildschatten" style="left:0;right:0"{DEKO}></div>'
                if schatten else "")
     platzhalter = (f'<div class="bild {klasse} bild--platzhalter">'
-                   f'<div class="hinweis t-subheadline-2-regular"><b>{e(t["fehlt"])}</b>'
+                   f'<div class="hinweis t-body-1-regular"><b>{e(t["fehlt"])}</b>'
                    f'{e(was)}</div></div>')
     if not bild:
         merke(f"Platzhalter gesetzt: {was}")
@@ -1465,7 +1465,7 @@ def seite_agentur(d, t, basis, nr):
     return f'''<section class="seite seite--agentur">
   <div class="streifen streifen--weiter"{DEKO}></div>
   <h2 class="h1 t-h1">{e(t["agentur_h_pool" if d.get("bewerberpool") else "agentur_h"]).replace(chr(10), "<br>")}</h2>
-  <div class="subline t-subheadline-2-regular">{e(t["agentur_sub"])}</div>
+  <div class="subline t-body-1-regular">{e(t["agentur_sub"])}</div>
   <div class="kunden"><img src="{(ASSETS / 'marke/nm-agentur-kunden.png').as_uri()}"{alt(t["alt_agentur_kunden"])}></div>
   <div class="badge"><img src="{(ASSETS / 'marke/ux-awards-badge.png').as_uri()}"{alt(t["alt_badge"])}></div>
   <div class="badge-text t-badge-text">{e(b[0])}<br>{e(b[1])}<br>{e(b[2])}</div>
@@ -1838,8 +1838,8 @@ def seite_kontakt(d, t, basis, nr, cache: Path):
     return f'''<section class="seite seite--kontakt">
   <div class="band"{DEKO}></div>
   <div class="aufruf"><h2 class="t-h5">{e(t["aufruf_h"])}</h2>
-    <p class="t-subheadline-2-regular">{e(t["aufruf_p"].format(name=a["name"]))}</p></div>
-  <div class="adresse t-subheadline-2-regular">{e(FIRMA["name"])}<br>{e(FIRMA["strasse"])}<br>{e(FIRMA["ort"])}
+    <p class="t-body-1-regular">{e(t["aufruf_p"].format(name=a["name"]))}</p></div>
+  <div class="adresse t-body-1-regular">{e(FIRMA["name"])}<br>{e(FIRMA["strasse"])}<br>{e(FIRMA["ort"])}
     <br><br><a href="mailto:{e(FIRMA["mail"])}">{e(FIRMA["mail"])}</a>
     <br><a href="https://{e(FIRMA["web"])}">{e(FIRMA["web"])}</a></div>
   <div class="box"><h3 class="t-subheadline-1-bold">{e(t["fragen_h"])}</h3>

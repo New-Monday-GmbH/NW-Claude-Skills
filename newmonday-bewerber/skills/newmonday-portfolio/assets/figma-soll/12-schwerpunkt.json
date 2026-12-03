@@ -1,5 +1,5 @@
 {
- "_zweck": "Sollwerte der Figma-Vorlage für den Selbsttest (scripts/selbsttest.py): eine Schwerpunkt-Folie. Der Test rendert das Beispiel mit genau den drei Schwerpunkten aus Florians Deck (Folien 11–13 v2) und vergleicht Folie 12 – Flächen, Radien, Texte – auf 1,5 pt. Neu lesen mit dem Skript in references/layout.md, Abschnitt »Selbsttest gegen Figma«.",
+ "_zweck": "Sollwerte der Figma-Vorlage für den Selbsttest (scripts/selbsttest.py): eine Schwerpunkt-Folie. Der Test rendert das Beispiel mit genau den drei Schwerpunkten aus Florians Deck (Folien 11–13 v2) und vergleicht Folie 12 – Flächen, Radien, Texte – auf 1,5 pt. Neu lesen mit dem Skript in references/layout.md, Abschnitt »Selbsttest gegen Figma«. Seit 03.12.2026 Fließtext in Body 1 (20 pt) statt Subheadline 2 – Grad und Lage der beiden Absätze hier von Hand nachgezogen.",
  "quelle": {
   "datei": "KoR4rzVSoMrvQot8z33gkv",
   "knoten": "2385:1431",
@@ -146,19 +146,19 @@
    "h": 150,
    "familie": "Inter",
    "schnitt": "Regular",
-   "groesse": 24,
+   "groesse": 20,
    "zeile": 30,
    "farbe": "#48575a"
   },
   {
    "text": "Während der Umsetzung prüfe ich den Stand in Design-Reviews: Entspricht der Screen dem Design und dem Designsystem? Abweichungen kläre ich direkt mit dem Entwicklungsteam – zuletzt bei beQ.",
    "x": 193,
-   "y": 655,
+   "y": 624.4,
    "w": 640,
    "h": 120,
    "familie": "Inter",
    "schnitt": "Regular",
-   "groesse": 24,
+   "groesse": 20,
    "zeile": 30,
    "farbe": "#48575a"
   },
