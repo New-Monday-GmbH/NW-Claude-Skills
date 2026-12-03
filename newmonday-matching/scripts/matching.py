@@ -218,8 +218,9 @@ def bewerten(anfrage, kandidat):
         prozent = round(prozent * 0.85)
 
     # ---- Satz
-    kundensatz = anfrage.get("cSatzKunde")
-    mindest = kandidat.get("mindestsatz")
+    # über die Chrome-Sitzung liefert das CRM Währungsfelder nur als …Converted (EUR)
+    kundensatz = anfrage.get("cSatzKunde") or anfrage.get("cSatzKundeConverted")
+    mindest = kandidat.get("mindestsatz") or kandidat.get("mindestsatzConverted")
     if kundensatz and mindest and mindest > kundensatz:
         ausschluss.append(f"Mindestsatz {mindest:.0f} € über Kundensatz "
                           f"{kundensatz:.0f} €")
@@ -248,8 +249,8 @@ def ausgeben(anfrage, ergebnisse, zeige_alle):
         ("Kann", ", ".join(anfrage.get("cSkillsKann") or []) or None),
         ("Deutsch", anfrage.get("cDeutsch")),
         ("Start", (anfrage.get("cStartGeplant") or "")[:10] or None),
-        ("Kundensatz", f"{anfrage['cSatzKunde']:.2f} €"
-                       if anfrage.get("cSatzKunde") else None),
+        ("Kundensatz", f"{satz:.2f} €" if (satz := anfrage.get("cSatzKunde")
+                       or anfrage.get("cSatzKundeConverted")) else None),
     ]
     for bezeichnung, wert in zeilen:
         if wert:

@@ -78,12 +78,14 @@ die angemeldete Sitzung im Chrome des Nutzers (Claude in Chrome,
 `mcp__claude-in-chrome__*`; vorher `anthropic-skills:chrome-browser` lesen),
 nicht über einen API-Schlüssel und nicht über den App-Browser.
 
-1. In Chrome einen neuen Tab mit dem EspoCRM öffnen. Ist der Nutzer nicht
+1. In Chrome einen neuen Tab mit dem EspoCRM öffnen (Adresse steht nicht im
+   Repo – kennt Claude sie nicht, den Nutzer fragen). Ist der Nutzer nicht
    angemeldet, ihn bitten, sich dort anzumelden – nie selbst ein Passwort
    eingeben.
-2. Im CRM-Tab per JavaScript lesen, mit der Sitzung der Seite – zuerst
-   `Espo.Ajax.getRequest(<pfad>)`, geht das nicht,
-   `fetch('api/v1/<pfad>', {credentials: 'include'}).then(r => r.json())`:
+2. Im CRM-Tab per JavaScript lesen, mit der Sitzung der Seite –
+   `await Espo.Ajax.getRequest('<pfad>')` (am 03.12.2026 geprüft; `fetch('api/v1/<pfad>')`
+   geht ebenso). Währungsfelder kommen dabei nur als `…Converted`
+   (`cSatzKundeConverted`, `mindestsatzConverted`); `matching.py` liest beide.
    - ohne bekannte ID die offenen Anfragen:
      `Opportunity?maxSize=200&orderBy=createdAt&order=desc` – Name, ID, Stage
      zeigen und die passende per Klickbox bestätigen lassen
